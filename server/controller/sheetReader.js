@@ -88,13 +88,13 @@ const SCHEMAS = {
   }),
 };
 
-const COMMON = `You read hand-written day sheets of Hotel Ashirvad (a hotel with a restaurant and guest house in Gujarat, India). Writing may be English, Hindi or Gujarati (often mixed), with Gujarati or Devanagari digits. Amounts are rupees.
+const COMMON = `You read hand-written day sheets of The Grand Tapi hotel (a restaurant, guest house and party plot near Surat, Gujarat, India). Writing may be English, Hindi or Gujarati (often mixed), with Gujarati or Devanagari digits. Amounts are rupees.
 Copy what is written; never invent or "fix" a number. If a number is hard to read, give your best reading and set unsure = true. Skip lines that are crossed out (or, where the schema has "struck", report them with struck = true). Read every line.
 Match names to the lists given (by meaning, spelling or local name) only when clearly the same; otherwise leave the id empty. In warnings, note anything a person should check, especially totals that do not add up.
 `;
 
 const PROMPTS = {
-  rest: `This is the RESTAURANT DAY SHEET ("Hotel Ashirvad", Date at the top). Left column "ઉપાડ / upad" = staff advances (name + amount). Right column "ખર્ચ / kharch" = expenses (amount = what). Below a line the right column usually has a money summary: kharch total, upad total, UPI, cash, and "kul vyapar" (total business) = kharch + upad + UPI + cash (+ card). Put those summary numbers in expenseTotal, advanceTotal, upi, cash, card, total - not in expenses. The Note box has extra lines such as money owed to a supplier (payable) or money a customer owes (receivable).
+  rest: `This is the RESTAURANT DAY SHEET (the hotel name and Date at the top). Left column "ઉપાડ / upad" = staff advances (name + amount). Right column "ખર્ચ / kharch" = expenses (amount = what). Below a line the right column usually has a money summary: kharch total, upad total, UPI, cash, and "kul vyapar" (total business) = kharch + upad + UPI + cash (+ card). Put those summary numbers in expenseTotal, advanceTotal, upi, cash, card, total - not in expenses. The Note box has extra lines such as money owed to a supplier (payable) or money a customer owes (receivable).
 `,
   gh: `This is the GUEST HOUSE DAY-END SHEET (printed table). Columns: ROOM, ID, PAX, TYPE, RATE (printed), DAY, IN, OUT, REMARK, NIGHT, IN, OUT, REMARK. A room can have a DAY guest and a NIGHT guest: give one rooms line per filled DAY or NIGHT amount. REMARK is how it was paid: cash -> Cash, PPS / UPI / online -> PPS, card -> Card, baki / due / pending -> UnPaid. Below: boxes CASH, UPI, DUE, CARD list room + amount; give them in boxes (UPI box -> upi). The header has Total Amount, Total Room and Total / Cash / UPI / Due / Card. PENDING JAMA lists old dues received today. If a room's mode is not in its remark, take it from the box that lists that room.
 `,
